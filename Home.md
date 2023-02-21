@@ -12,7 +12,7 @@
 
 As the demand of an area can change with time the needed volume of a water tank supplying this area may also change. Therefore, using past daily consumption data of the last couple of years as well as the hourly inflow and outflow of the water tank on a peak day a new needed volume should be determined.
 
-## Python Coding
+## Python Programming
 The code is divided into three parts, each one to calculate a criteria. At last, the water tank capacity is the summation of all three criteria. The software library Panda is used to import the excel data and to imported data is handled as a Dataframe, which in-turn uses Numpy.
 
 ### Calculate Criteria-1 
