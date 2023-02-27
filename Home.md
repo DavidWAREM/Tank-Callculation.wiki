@@ -14,27 +14,3 @@ As the demand of an area can change with time the needed volume of a water tank 
 ## Python Programming
 The code is divided into three parts, each one to calculate a criteria. At last, the water tank capacity is the summation of all three criteria. The software library Panda is used to import the excel data and to imported data is handled as a Dataframe, which in-turn uses Numpy.
 
-### Calculate Criteria-1 
-| def category_1 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L106) |
-| --------- | ----------- |
-| Input:    | Data as excel sheets year 2014-2019    |
-| Output:   | Criteria-1 = half of maximum discharge |
-
-1. Import Raw Data from Excel Sheets using Pandas' Dataframe, Repeat for years 2014 to 2019
-2. The imported Excel Sheets have two Columns: Datum and Verbrauch, find the maximum value from Verbrauch column for each year. 'Datum' column indicates the date and 'Verbauch' column the consumption on this particular date.
-3. Create an Array of list with all Maximum water consumption from each year.
-4. Calculate maximum discharge in all these years, indicated as 'qdmax'
-5. The criteria-1 for capacity calculation shall be half of qdmax.
-
-
-### Calculate Criteria-2 
-| def category_2 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L153) |
-| --------- | ----------- |
-| Input:    | Input from the user regarding the supplied area.    |
-| Output:   | Additional amount of water volume in case of a fire.    |
-
-### Calculate Criteria-3 
-| def category_3 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L348) |
-| --------- | ----------- |
-| Input:    |   Hourly inflow and outflow data from previous years.  |
-| Output:   |   The needed maximum area of tank surface, so that the water column is higher than 0.5 meters for the given inflow and outflow.   |
