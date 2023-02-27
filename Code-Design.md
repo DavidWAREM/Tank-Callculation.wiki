@@ -175,6 +175,31 @@ return True
 4. Calculate maximum discharge in all these years, indicated as 'qdmax'
 5. The criteria-1 for capacity calculation shall be half of qdmax.
 
+```python
+def category_1(self):
+    data_2017 = pd.read_excel(r'data\\Plausible_Consumption_2017.xlsx')
+    data_2018 = pd.read_excel(r'data\\Plausible_Consumption_2018.xlsx')
+    data_2019 = pd.read_excel(r'data\\Plausible_Consumption_2019.xlsx')
+
+data = list()
+    data.append(data_2017)
+    data.append(data_2018)
+    data.append(data_2019)
+
+data_2017_df_cons_max = data_2017['Consumption'].max()
+    data_2018_df_cons_max = data_2018['Consumption'].max()
+    data_2019_df_cons_max = data_2019['Consumption'].max()
+
+my_data = list()
+    my_data.append(data_2017_df_cons_max)
+    my_data.append(data_2018_df_cons_max)
+    my_data.append(data_2019_df_cons_max)
+
+self.qdmax = max(my_data)
+self.criteria_1 = 0.5 * self.qdmax
+print(f"Criteria 1 = {self.criteria_1} m^3")
+```
+
 
 # Calculate Criteria 2 
 | def category_2 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L153) |
@@ -182,9 +207,65 @@ return True
 | Input:    | Input from the user regarding the supplied area.    |
 | Output:   | Additional amount of water volume in case of a fire.    |
 
-1. Askes the user about the supplied area (residual, commercial or industrial), the maximum number of floors in the area and the risk of fire spread (small, medium or high). .
+1. Askes the user about the supplied area (residence, commercial or industrial), the maximum number of floors in the area and the risk of fire spread (small, medium or high). .
 2. Out of the given input the code calculates the additional need of water for the case of the fire.
 
+```python
+def category_2(self):
+    area = 0
+    print('Is the supplied area a residence (1), a commercial (2) or a industrial (3) area?')
+    while True:
+        try:
+            area = int(input("Please insert 1 for residence, 2 for commercial and 3 for industrial area: "))
+        except ValueError:
+            print("Wrong input, that is not one of the given options.")
+            logging.exception("User input for area is not a number.")
+            continue
+        else:
+            break
+```
+If the input is correct and the first option is selected **residence (1)** there is another information needed.
+The number of stories of the highest building in the area is needed. Therefore another `int(input())` is needed.
+```python
+if area == 1:
+    print("What is the maximum number of floors in the area? ")
+    while True:
+        try:
+            floors_number = int(input("Please insert a number: "))
+        except ValueError:
+            print("Wrong input!")
+            logging.exception("User input for floor is not a number.")
+            continue
+        else:
+            break
+```
+With an *if* statement now all the scenarios are being gone through.
+In each scenario one more input is needed. The spread risk of the fire should be either **small**, **medium** or **high**.
+```python
+if floors_number <= 3:
+    logging.info(f"The user input for floors number is {floors_number}.")
+    spread_risk = input("Is the risk of fire spread in the area small, medium or high?"
+                        "\nIf you do not know, ask the responsible fire department. ")
+
+    while spread_risk != "small" and spread_risk != "medium" and spread_risk != "high":
+        spread_risk = input("This is neither 'small', 'medium', or 'high'."
+                            "\nPlease check the risk of fire spread and insert on of the three terms. ")
+        logging.error("The input for the fire risk is neither small, medium or high.")
+
+    if spread_risk == "small":
+        v_fire = 2 * 48
+    if spread_risk == "medium":
+        v_fire = 2 * 96
+    if spread_risk == "high":
+        v_fire = 2 * 96
+```
+This will be done for all scenarios based on the type of area (residence, commercial, industrial), number of stories (more or less than 3) and the spread risk or the fire.
+
+After all the inputs have been done by the user, the water volume needed for fire fighting can be determined.
+To calculate the volume for **category 2** now the fire volume needs to be added to `0.3 * Qdmax`.
+```python
+self.criteria_2 = v_fire + 0.3 * self.qdmax
+    print(f"Criteria 2 = {self.criteria_2} m^3.")
 
 
 # Calculate Criteria 3 
@@ -199,6 +280,44 @@ return True
 4. The minimum water volume in the tank (q_min) is calculated by the floor area * 0.5.
 5. The output of criteria 3 is a volume (q_fluc + q_min).
 
+```python
+df_outflow_2018 = pd.read_excel('data\\Verbrauch_2018_hourly.xlsx')
+df_outflow_2019 = pd.read_excel('data\\Verbrauch_2019_hourly.xlsx')
+logging.info("The hourly outflow data are properly loaded into the system.")
+
+df_inflow_2018 = pd.read_excel('data\\Inflow_2018_hourly.xlsx')
+df_inflow_2019 = pd.read_excel('data\\Inflow_2019_hourly.xlsx')
+logging.info("The hourly inflow data are properly loaded into the system.")
+```
+To get the equalizing volume for the fluctuation in that area the inflow needs to be deducted from the outflow.
+This is being done for each row and put into a list using the `for` statement and `list.append()`.
+```python
+list_df = []
+    for index, row in df_inflow_2018.iterrows():
+        df_1 = df_inflow_2018.at[index, "inflow"]
+        df_2 = df_outflow_2018.at[index, "outflow"]
+        df = df_2 - df_1
+        list_df.append(df)
+
+    for index, row in df_inflow_2019.iterrows():
+        df_1 = df_inflow_2019.at[index, "inflow"]
+        df_2 = df_outflow_2019.at[index, "outflow"]
+        df = df_2 - df_1
+        list_df.append(df)
+```
+Determining the biggest fluctuation volume with `max()`.
+Calculating the minimal volume by multiplying the already calculated *floor area* by **0.5**.
+The Volume of the final criteria will be the sum of these two volumes.
+```python
+q_fluc = max(list_df)
+q_min = self.floor_area * 0.5
+self.criteria_3 = q_fluc + q_min
+logging.info(f"The q_fluc is {q_fluc} m^3.")
+logging.info(f"The q_min is {q_min} m^3.")
+logging.info(f"The criteria_3 is {self.criteria_3} m^3.")
+print(f"The criteria 3 is {self.criteria_3} m^3.")
+```
+
 
 # Final Calculation
 
@@ -211,3 +330,28 @@ def final_calculation | [Category.py](https://github.com/DavidWAREM/Tank-Callcul
 2. Compares the biggest criteria with the given tank volume.
 3. Gives an output regarding the given tank is big enough and how big the biggest criteria is.
 
+For the evaluation of the current tank. In the class `Tank` one more function called `final_calculation` is defined.
+Here all the volumes calculated from each category is called and with `max()` the biggest of the volume is selected to be compared with the current volume.
+```python
+def final_calculation(self):
+    criteria = {"Category 1, qdmax": self.criteria_1,
+                "Category 2, additional water for firefighters": self.criteria_2,
+                "Criteria 3, volume needed to maintain a minimum water level in the water tank": self.criteria_3}
+    criteria_max = max(self.criteria_1, self.criteria_2, self.criteria_3)
+```
+Now with the `if` statement it is being determined if the current tank is big enough or to big for the current consumption.
+```python
+if criteria_max <= self.volume:
+    print("The given tank is big enough for the given situation."
+            f"\nThe minimum tank volume would be {criteria_max} m^3 from {max(criteria)}.")
+    logging.info("The given tank is big enough.")
+else:
+    print("The given tank is not big enough for the given situation."
+            f"\nThe given volume was {self.volume} m^3.")
+    print(f"The needed volume regarding this situation would be {criteria_max} m^3 from {max(criteria)}.")
+    logging.info("The given tank is not big enough for the given situation.")
+    logging.info(f"The needed volume regarding this situation would be {criteria_max} m^3"
+                    f" from {max(criteria)}.")
+```
+If the current tank is bigger than the volume of the categories then it is big enough or maybe could be smaller.
+Whereas if the current volume is smaller than the volume of the categories then the usable volume that the tank needs will be given.
