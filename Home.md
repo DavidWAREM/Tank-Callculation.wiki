@@ -5,7 +5,8 @@
 
 ## Background
 
-## Goals
+The DVGW W300-1 law gives the needed criteria for a water tank design in volume. Sometimes the water consumption of a water tank changes and therefore there has to be evaluated after a certain time, if the tank with the given outflow still fulfils the DVGW W300-1 law. This code checks automatically, if the criteria are still fulfilled. 
+
 
 ## Requirements
 
