@@ -7,6 +7,7 @@ The main file imports the data from the given excel files for the years 2014 –
 # Logging
 |def start_logging| [fun.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/fun.py)
 | --------- | ----------- |
+
 The logging file produces the needed function, so the logging statements in the code will produce the output. The logging level is INFO, the log file is stored in the file log.log.
 The logging produces INFO statements, if certen steps in the code run properly and ERROR or EXCEPTION stements, if the user gives a wrong input (e.g. ‘dd’ for “floor_number).
 
