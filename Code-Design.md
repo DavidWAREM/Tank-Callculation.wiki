@@ -1,6 +1,7 @@
 # Main file 
-| def main | [main.py] (https://github.com/DavidWAREM/Tank-Callculation/blob/main/main.py) |
+| def main | [main.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/main.py) |
 | --------- | ----------- |
+
 The main file imports the data from the given excel files for the years 2014 – 2019. Additionally it imports the other files, classes and functions and executes them.
 
 # Logging
