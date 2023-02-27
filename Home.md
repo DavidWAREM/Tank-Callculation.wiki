@@ -28,13 +28,13 @@ The code is divided into three parts, each one to calculate a criteria. At last,
 
 
 ### Calculate Criteria-2 
-| def category_2 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/74b91ba8ef6bdda234eab08cb95ee560278004be/Category.py#L64) |
+| def category_2 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L153) |
 | --------- | ----------- |
 | Input:    | Input from the user regarding the supplied area.    |
 | Output:   | Additional amount of water volume in case of a fire.    |
 
 ### Calculate Criteria-3 
-| def category_3 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/74b91ba8ef6bdda234eab08cb95ee560278004be/Category.py#L281) |
+| def category_3 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L348) |
 | --------- | ----------- |
 | Input:    |   Hourly inflow and outflow data from previous years.  |
 | Output:   |   The needed maximum area of tank surface, so that the water column is higher than 0.5 meters for the given inflow and outflow.   |
