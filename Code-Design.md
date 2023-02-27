@@ -3,6 +3,13 @@
 
 The main file imports the data from the given excel files for the years 2014 – 2019. Additionally it imports the other files, classes and functions and executes them.
 
+# Logging
+
+# Plot Data
+
+# Plausability
+
+
 
 # Calculate Criteria 1 
 | def category_1 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L106) |
@@ -40,4 +47,14 @@ The main file imports the data from the given excel files for the years 2014 –
 4. The minimum water volume in the tank (q_min) is calculated by the floor area * 0.5.
 5. The output of criteria 3 is a volume (q_fluc + q_min).
 
+
+# Final Calculation
+| --------- | ----------- |
+def final_calculation | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L383)
+| Input:    | criteria 1 - 3, water tank volume |
+| Output:   | Answer is the water tank big enough, how big should it be? |
+
+1. Compares the three criteria and takes the biggest one.
+2. Compares the biggest criteria with the given tank volume.
+3. Gives an output regarding the given tank is big enough and how big the biggest criteria is.
 
