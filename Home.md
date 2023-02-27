@@ -1,5 +1,4 @@
-# Python Programming for Water Resources Engineering and Research
-# Student Project: Automation of DVGW W300-1 compliant tank design
+# Student Project: Automation of DVGW W300-1 compliant tank design - Group ASDF
 ![Water Tank](https://www.hrgreen.com/wp-content/uploads/2022/03/HRG-Pasadena-water_0855-scaled-1.jpg)
 > Image Courtesy
 [HR Green - Choosing right water storage community important decision](https://www.hrgreen.com/blog/choosing-right-water-storage-community-important-decision/)
@@ -31,11 +30,11 @@ The code is divided into three parts, each one to calculate a criteria. At last,
 ### Calculate Criteria-2 
 | def category_2 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/74b91ba8ef6bdda234eab08cb95ee560278004be/Category.py#L64) |
 | --------- | ----------- |
-| Input:    |     |
-| Output:   |     |
+| Input:    | Input from the user regarding the supplied area.    |
+| Output:   | Additional amount of water volume in case of a fire.    |
 
 ### Calculate Criteria-3 
 | def category_3 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/74b91ba8ef6bdda234eab08cb95ee560278004be/Category.py#L281) |
 | --------- | ----------- |
-| Input:    |     |
-| Output:   |     |
+| Input:    |   Hourly inflow and outflow data from previous years.  |
+| Output:   |   The needed maximum area of tank surface, so that the water column is higher than 0.5 meters for the given inflow and outflow.   |
