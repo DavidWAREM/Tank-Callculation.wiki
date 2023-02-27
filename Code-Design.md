@@ -1,5 +1,3 @@
-# Structure of the code
-
 # Main file 
 | def main | [main.py] (https://github.com/DavidWAREM/Tank-Callculation/blob/main/main.py)
 
@@ -12,7 +10,7 @@ The main file imports the data from the given excel files for the years 2014 –
 | Input:    | Data as excel sheets year 2014-2019    |
 | Output:   | Criteria-1 = half of maximum discharge |
 
-1. Import Raw Data from Excel Sheets using Pandas' Dataframe, Repeat for years 2014 to 2019
+1. Import the data from the plausability check from Excel Sheets using Pandas' Dataframe, Repeat for years 2014 to 2019
 2. The imported Excel Sheets have two Columns: Datum and Verbrauch, find the maximum value from Verbrauch column for each year. 'Datum' column indicates the date and 'Verbauch' column the consumption on this particular date.
 3. Create an Array of list with all Maximum water consumption from each year.
 4. Calculate maximum discharge in all these years, indicated as 'qdmax'
@@ -24,6 +22,10 @@ The main file imports the data from the given excel files for the years 2014 –
 | --------- | ----------- |
 | Input:    | Input from the user regarding the supplied area.    |
 | Output:   | Additional amount of water volume in case of a fire.    |
+
+1. Askes the user about the supplied area (residual, commercial or industrial), the maximum number of floors in the area and the risk of fire spread (small, medium or high). .
+2. Out of the given input the code calculates the additional need of water for the case of the fire.
+
 
 
 # Calculate Criteria-3 
