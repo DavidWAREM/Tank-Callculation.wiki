@@ -1,4 +1,10 @@
+# Structure of the code
+
 # Main file 
+| def main | [main.py] (https://github.com/DavidWAREM/Tank-Callculation/blob/main/main.py)
+
+The main file imports the data from the given excel files for the years 2014 – 2019. Additionally it imports the other files, classes and functions and executes them.
+
 
 # Calculate Criteria-1 
 | def category_1 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L106) |
