@@ -4,7 +4,7 @@
 The main file imports the data from the given excel files for the years 2014 – 2019. Additionally it imports the other files, classes and functions and executes them.
 
 
-# Calculate Criteria-1 
+# Calculate Criteria 1 
 | def category_1 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L106) |
 | --------- | ----------- |
 | Input:    | Data as excel sheets year 2014-2019    |
@@ -17,7 +17,7 @@ The main file imports the data from the given excel files for the years 2014 –
 5. The criteria-1 for capacity calculation shall be half of qdmax.
 
 
-# Calculate Criteria-2 
+# Calculate Criteria 2 
 | def category_2 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L153) |
 | --------- | ----------- |
 | Input:    | Input from the user regarding the supplied area.    |
@@ -28,8 +28,16 @@ The main file imports the data from the given excel files for the years 2014 –
 
 
 
-# Calculate Criteria-3 
+# Calculate Criteria 3 
 | def category_3 | [Category.py](https://github.com/DavidWAREM/Tank-Callculation/blob/main/Category.py#L348) |
 | --------- | ----------- |
 | Input:    |   Hourly inflow and outflow data from previous years.  |
-| Output:   |   The needed maximum area of tank surface, so that the water column is higher than 0.5 meters for the given inflow and outflow.   |
+| Output:   |   The needed minimum tank volume, that the water column is higher than 0.5 meters for the given inflow and outflow.   |
+
+1. First the imports of the hourly data for the years 2019 and 2018 is done. 
+2. Then the codes read every line and calculates the difference between inflow and outflow (q_fluc = Volume of fluctuations).
+3. The biggest difference then is detected. 
+4. The minimum water volume in the tank (q_min) is calculated by the floor area * 0.5.
+5. The output of criteria 3 is a volume (q_fluc + q_min).
+
+
